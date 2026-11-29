@@ -1341,9 +1341,6 @@ const websiteSchema = {
         ["Satellite Facility", "سیٹلائٹ فیسیلٹی"],
         ["Faisalabad Office", "فیصل آباد آفس"],
         ["Lahore Head Office", "لاہور ہیڈ آفس"],
-        ["Jhang Sugar & Biofuel Complex", "جھنگ شوگر اور بائیو فیول کمپلیکس"],
-        ["Bhone Bio-Refinery", "بھون بائیو ریفائنری"],
-        ["Nishatabad Office", "نشاط آباد آفس"],
         ["Phone Number:", "فون نمبر:"],
         ["Fax Line:", "فیکس لائن:"],
         ["Email Contact:", "ای میل رابطہ:"],
@@ -1380,6 +1377,16 @@ const websiteSchema = {
       // Fast-path exact match Map
       const exactTranslationMap = new Map();
       for (const [en, ur] of sortedTranslations) {
+        exactTranslationMap.set(en.trim(), ur);
+      }
+
+      // Exact-only short labels (excluded from substring replacement to avoid BiDi collisions)
+      const exactOnlyTranslations = [
+        ["Jhang", "جھنگ"],
+        ["Bhone", "بھون"],
+        ["Faisalabad", "فیصل آباد"]
+      ];
+      for (const [en, ur] of exactOnlyTranslations) {
         exactTranslationMap.set(en.trim(), ur);
       }
 

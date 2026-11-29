@@ -16,6 +16,13 @@ const exactTranslationMap = new Map();
 for (const [en, ur] of sortedTranslations) {
   exactTranslationMap.set(en.trim(), ur);
 }
+const exactOnlyMatch = content.match(/const exactOnlyTranslations = (\[[\s\S]*?\]);/);
+if (exactOnlyMatch) {
+  const exactOnlyList = eval(exactOnlyMatch[1]);
+  for (const [en, ur] of exactOnlyList) {
+    exactTranslationMap.set(en.trim(), ur);
+  }
+}
 
 function escapeRegex(str) {
   return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -98,7 +105,15 @@ const testCases = [
   ['Explore Segment', 'شعبہ دیکھیں'],
   ['Shakarganj Limited (PSX: SML)', 'شکر گنج لمیٹڈ (PSX: SML)'],
   ['Discover our primary industrial production segments transforming natural resources.', 'قدرتی وسائل کو کارآمد بنانے والے ہمارے بنیادی صنعتی پیداواری شعبے دریافت کیجیے۔'],
-  ['Shakarganj operates two state-of-the-art manufacturing complexes strategically located in the Jhang District of Punjab, supported by a registered Head Office in Lahore.', 'شکر گنج پنجاب کے ضلع جھنگ میں واقع دو جدید ترین مینوفیکچرنگ کمپلیکسز چلاتا ہے، جن کی معاونت لاہور میں واقع رجسٹرڈ ہیڈ آفس کرتا ہے۔']
+  ['Shakarganj operates two state-of-the-art manufacturing complexes strategically located in the Jhang District of Punjab, supported by a registered Head Office in Lahore.', 'شکر گنج پنجاب کے ضلع جھنگ میں واقع دو جدید ترین مینوفیکچرنگ کمپلیکسز چلاتا ہے، جن کی معاونت لاہور میں واقع رجسٹرڈ ہیڈ آفس کرتا ہے۔'],
+
+  // Contact Us Location Labels & Zero BiDi Collision Guards
+  ['Jhang', 'جھنگ'],
+  ['Bhone', 'بھون'],
+  ['Faisalabad', 'فیصل آباد'],
+  ['Management House, Toba Road, Jhang, Punjab, Pakistan', 'Management House, Toba Road, Jhang, Punjab, Pakistan'],
+  ['63km Jhang - Sargodha Road, Bhone, Punjab, Pakistan', '63km Jhang - Sargodha Road, Bhone, Punjab, Pakistan'],
+  ['Nishatabad, New Lahore Road, Faisalabad, Pakistan', 'Nishatabad, New Lahore Road, Faisalabad, Pakistan']
 ];
 
 let failed = 0;
