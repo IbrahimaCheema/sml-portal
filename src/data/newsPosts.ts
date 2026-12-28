@@ -15,6 +15,39 @@ const R2_DOMAIN = 'https://docs.sml.com.pk';
 
 export const newsPosts: NewsPost[] = [
   {
+    "id": "notice-board-meeting-other-than-financial-results-dec-28-2026",
+    "title": "Board Meeting Other Than Financial Results",
+    "date": "2026-12-28",
+    "displayDate": "28 December 2026",
+    "category": "Corporate Notice",
+    "excerpt": "With reference to the Board Meeting of Shakarganj Limited held on 28 December 2026 to consider matters other than financial results, there is no announcement regarding the dissemination of any price sensitive information.",
+    "featuredImage": `${R2_DOMAIN}/images/wp_notice_board_meeting_jul2026.jpg`,
+    "linkUrl": "/shareholder-information",
+    "pdfUrl": "https://dps.psx.com.pk/download/document/291716.pdf"
+  },
+  {
+    "id": "notice-board-meeting-other-than-financial-results-dec-21-2026",
+    "title": "Board Meeting Other Than Financial Results",
+    "date": "2026-12-21",
+    "displayDate": "21 December 2026",
+    "category": "Corporate Notice",
+    "excerpt": "Notice is hereby given that a meeting of the Board of Directors of Shakarganj Limited is scheduled to be held on Monday, 28 December 2026 at 10:30 a.m. via video link (Zoom) to consider matters other than financial results. Closed Period: 22 December 2026 to 28 December 2026.",
+    "featuredImage": `${R2_DOMAIN}/images/wp_notice_board_meeting_jul2026.jpg`,
+    "linkUrl": "/shareholder-information",
+    "pdfUrl": "https://dps.psx.com.pk/download/document/291359.pdf"
+  },
+  {
+    "id": "notice-board-meeting-other-than-financial-results-sep-30-2026",
+    "title": "Board Meeting Other Than Financial Results",
+    "date": "2026-09-30",
+    "displayDate": "30 September 2026",
+    "category": "Corporate Notice",
+    "excerpt": "With reference to the Board Meeting of Shakarganj Limited (other than Financial Results) held on 30 September 2026 to consider and approve the financial planning for the next financial year and other matters, there is no price sensitive information under PSX Regulations.",
+    "featuredImage": `${R2_DOMAIN}/images/wp_notice_board_meeting_jul2026.jpg`,
+    "linkUrl": "/shareholder-information",
+    "pdfUrl": "https://dps.psx.com.pk/download/document/283889.pdf"
+  },
+  {
     "id": "notice-board-meeting-other-than-financial-results-sep-2026",
     "title": "Board Meeting Other Than Financial Results",
     "date": "2026-09-23",
